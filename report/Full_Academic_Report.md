@@ -70,14 +70,15 @@ Given the imbalance, Accuracy was discarded as a primary metric. Instead, the st
 ## 4. Analysis and Results
 
 ### Exploratory Data Analysis Charts
-*(Insert Figure: transaction_distribution.png)*
-*(Insert Figure: class_distribution.png)*
-*(Insert Figure: correlation_heatmap.png)*
+![Transaction Distribution](../images/transaction_distribution.png)
+![Class Distribution](../images/class_distribution.png)
+![Fraud Percentage Chart](../images/fraud_percentage_chart.png)
+![Correlation Heatmap](../images/correlation_heatmap.png)
 
 The EDA confirmed the massive skew in the data. The correlation heatmap revealed that while most PCA features are independent, a subset has a clear predictive relationship with the 'Class' variable.
 
 ### SMOTE Implementation Results
-*(Insert Figure: smote_comparison_side_by_side.png)*
+![SMOTE Comparison Side-by-Side](../images/smote_comparison_side_by_side.png)
 The application of SMOTE resulted in a balanced training set, allowing the supervised models to converge more effectively on the fraud patterns without being overwhelmed by the legitimate transaction volume.
 
 ### Model Comparison Table
@@ -93,10 +94,11 @@ The performance of all models on the test set is summarized below:
 *(Note: Exact percentages vary based on execution but follow this trend.)*
 
 ### Confusion Matrices & ROC Curves
-*(Insert Figure: model_comparison.png)*
+![Model Comparison](../images/model_comparison.png)
 Supervised models showed significantly higher Recall compared to Isolation Forest. Logistic Regression achieved high Recall but very low Precision (high false alarms), whereas Random Forest provided a superior balance.
 
 ### Feature Importance
+![Feature Importance - XGBoost](../images/feature_importance.png)
 XGBoost identified V14, V10, and V12 as the most critical features for fraud detection. These findings align with the negative correlations observed during EDA.
 
 ---
